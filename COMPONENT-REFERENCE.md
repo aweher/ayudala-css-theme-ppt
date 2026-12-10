@@ -617,14 +617,14 @@ Diagrama de ciclo LLM ↔ herramientas.
 
 > Requiere `css/components-extra.css`.
 
-Reproductor simulado estilo IDE/Claude para demos paso a paso.
+Reproductor simulado estilo IDE/asistente para demos paso a paso.
 
 ```html
 <div class="demo-player">
   <div class="demo-head">
     <span class="rec-dot"></span>
     <span class="demo-title">Demo: título descriptivo</span>
-    <span class="demo-tool">claude-3.5-sonnet</span>
+    <span class="demo-tool">nombre-del-modelo</span>
   </div>
   <div class="demo-body">
     <div class="demo-turn user">
@@ -645,7 +645,7 @@ Reproductor simulado estilo IDE/Claude para demos paso a paso.
       <div class="turn-head">📋 RESULT</div>
       <div class="turn-body">Resultado de la herramienta.</div>
     </div>
-    <div class="demo-turn claude">
+    <div class="demo-turn assistant">
       <div class="turn-head">🤖 ASSISTANT</div>
       <div class="turn-body">Respuesta final del asistente.</div>
     </div>
@@ -655,7 +655,7 @@ Reproductor simulado estilo IDE/Claude para demos paso a paso.
 
 Tipos de turno:
 - `.user` → borde teal hover
-- `.claude` → borde naranja
+- `.assistant` → borde naranja
 - `.tool` → borde azul
 - `.result` → borde verde
 - `.thinking` → borde gris, itálica

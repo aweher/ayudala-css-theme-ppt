@@ -343,7 +343,7 @@
   font-size: 1.5em;
 }
 
-/* ========== DEMO PLAYER (reproductor simulado Claude) ========== */
+/* ========== DEMO PLAYER (reproductor simulado de asistente) ========== */
 .demo-player {
   background: var(--ayl-bg-surface);
   border: 1px solid var(--ayl-border);
@@ -397,7 +397,7 @@
   margin-bottom: 14px;
 }
 .demo-turn.user    { border-left-color: var(--ayl-teal-hover); }
-.demo-turn.claude  { border-left-color: var(--ayl-orange); }
+.demo-turn.assistant { border-left-color: var(--ayl-orange); }
 .demo-turn.tool    { border-left-color: var(--ayl-info); }
 .demo-turn.result  { border-left-color: var(--ayl-success); }
 .demo-turn.thinking { border-left-color: var(--ayl-text-dim); font-style: italic; color: var(--ayl-text-muted); }
@@ -413,7 +413,7 @@
   gap: 8px;
 }
 .demo-turn.user    .turn-head { color: var(--ayl-teal-hover); }
-.demo-turn.claude  .turn-head { color: var(--ayl-orange); }
+.demo-turn.assistant .turn-head { color: var(--ayl-orange); }
 .demo-turn.tool    .turn-head { color: var(--ayl-info); }
 .demo-turn.result  .turn-head { color: var(--ayl-success); }
 .demo-turn.thinking .turn-head { color: var(--ayl-text-dim); }
