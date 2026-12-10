@@ -12,7 +12,7 @@ Kit de tema visual completo para generar presentaciones con la identidad de **Ay
 | **Fira Code** | variable 300–700 | Local (`course/fonts/`, vía `css/fonts.css`) |
 | **Conexión a internet** | — | No hace falta: todo se sirve en local |
 
-Las fuentes se sirven en local como `woff2` (subsets latin y latin-ext) y Reveal.js está copiado en `vendor/`, así que la presentación funciona sin internet (aulas, eventos, wifi malo).
+Las fuentes se sirven en local como `woff2` (subsets latin y latin-ext) y Reveal.js está copiado en `course/vendor/`, así que la presentación funciona sin internet (aulas, eventos, wifi malo).
 
 No hay build step, bundler ni `package.json`. Es HTML/CSS/JS puro.
 
@@ -52,6 +52,8 @@ mi-nueva-presentacion/
 │       └── course.js         ← breadcrumb (lee data-module-title)
 ├── Caddyfile               ← configuración Caddy para producción
 ├── docker-compose.yml      ← docker compose up
+├── COMPONENT-REFERENCE.md  ← referencia de todos los componentes con su HTML
+├── CHANGELOG.md            ← historial de cambios del kit
 └── README.md               ← documentación del curso específico
 ```
 
@@ -123,6 +125,28 @@ Puntos clave:
 - **Transición**: `fade` rápida. No usar `slide`, `convex` ni `zoom`.
 - **Plugins**: `RevealNotes` abre la vista del orador con la tecla **S**; `RevealHighlight` resalta los `<pre><code>` con los colores de `css/highlight-ayudala.css`.
 
+## Atajos de teclado
+
+| Tecla | Acción |
+|---|---|
+| `→` `←` `↑` `↓` / `Espacio` | Navegar entre slides (horizontal = módulos, vertical = slides del módulo) |
+| `S` | Vista del orador: notas, slide siguiente y reloj (abre una ventana aparte) |
+| `F` | Pantalla completa |
+| `Esc` / `O` | Vista general de todos los slides |
+| `B` / `,` / `.` | Pantalla en negro (pausa) |
+| `?` | Ayuda con todos los atajos |
+
+## Exportar a PDF
+
+1. Abrir el deck con `?print-pdf` al final de la URL, por ejemplo `http://localhost:38333/?print-pdf`.
+2. Imprimir desde Chrome o Chromium (`Ctrl/Cmd + P`), destino **Guardar como PDF**, orientación horizontal, márgenes **Ninguno** y **Gráficos de fondo** activado.
+
+Cada slide sale en una página de 1280 × 800 y los fragmentos se muestran completos (`pdfSeparateFragments: false`). Limitación conocida: el header y el footer se repiten en cada página, pero el breadcrumb queda con el nombre del primer módulo porque se actualiza por JavaScript al navegar.
+
+## Despliegue con Docker
+
+`docker compose up` levanta Caddy 2 (`caddy:2`) en el puerto `38333`, sirviendo solo `course/`. El `Caddyfile` agrega compresión zstd/gzip, caché de un día para CSS, JS y fuentes, y las cabeceras `X-Content-Type-Options`, `X-Frame-Options` y `Referrer-Policy`.
+
 ## Paleta de colores
 
 ### Fondos
@@ -163,21 +187,23 @@ Puntos clave:
 | `--ayl-border-strong` | `#4B5563` | Borde más visible |
 
 ### Colores adicionales usados en componentes
-| Hex | Uso |
-|---|---|
-| `#6BC5D8` | Teal claro (ticketeer, tags teal) |
-| `#B568D8` | Púrpura (agente comms) |
-| `#c084fc` | Violeta claro (capa 4, comm) |
-| `#5eb9cc` | Cyan (capa 2, analogías) |
-| `#8ecfe0` | Cyan claro (código en analogías) |
-| `#7dd48f` | Verde claro (categoría agentes cheatsheet) |
-| `#b89af5` | Violeta (categoría herramientas cheatsheet) |
-| `#fbbf24` | Amarillo dorado (orquestador) |
-| `#0A0F1A` | Negro azulado (fondo terminal) |
+Todavía no son variables `--ayl-*`; están escritos directamente en estos archivos.
+
+| Hex | Uso | Archivo |
+|---|---|---|
+| `#6BC5D8` | Teal claro (`.text-teal`, tags teal, números en código) | `components.css`, `components-extra.css`, `highlight-ayudala.css` |
+| `#0A0F1A` | Negro azulado (fondo terminal) | `components.css` |
+| `#fbbf24` | Amarillo dorado (orquestador, funciones en código) | `components-extra.css`, `highlight-ayudala.css` |
+| `#B568D8` | Púrpura (agente comms) | `components-extra.css` |
+| `#c084fc` | Violeta claro (capa 4, comm) | `components-extra.css` |
+| `#5eb9cc` | Cyan (capa 2, analogías) | `components-extra.css` |
+| `#8ecfe0` | Cyan claro (código en analogías) | `components-extra.css` |
+| `#7dd48f` | Verde claro (categoría agentes cheatsheet) | `components-extra.css` |
+| `#b89af5` | Violeta (categoría herramientas cheatsheet) | `components-extra.css` |
 
 ## Tipografía
 
-| Variable | Fuente | Pesos | Uso |
+| Variable | Fuente | Pesos usados | Uso |
 |---|---|---|---|
 | `--ayl-font-display` | Bricolage Grotesque | 400–800 | Títulos, headings, labels de módulo |
 | `--ayl-font-body` | Source Sans 3 | 300–700, italic | Cuerpo de texto, descripciones |
@@ -189,6 +215,7 @@ Reglas tipográficas:
 - Tamaño base: `28px` (`--r-main-font-size`); párrafos con `line-height: 1.5`
 - Listas: marker color `--ayl-orange`
 - Inline `code`: fondo `--ayl-bg-elevated`, color `--ayl-orange`
+- Bloques de código: Fira Code a `0.7em`, con resaltado de sintaxis de `highlight-ayudala.css`
 
 ## Radios y sombras
 
@@ -203,7 +230,7 @@ Reglas tipográficas:
 
 ## Notas para agentes IA
 
-Ver **`COMPONENT-REFERENCE.md`** para la referencia completa de todos los componentes CSS disponibles con su HTML esperado.
+Ver **`COMPONENT-REFERENCE.md`** para la referencia completa de todos los componentes CSS disponibles con su HTML esperado. Los marcados con "Requiere `css/components-extra.css`" necesitan descomentar esa línea en el `<head>`.
 
 ### Reglas de oro
 
