@@ -14,9 +14,10 @@ Guía exhaustiva de todos los componentes CSS disponibles en este tema. Cada sec
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TÍTULO · Ayuda.LA</title>
   <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="vendor/reveal.js-5.1.0/reveal.css">
   <link rel="stylesheet" href="css/ayudala-dark.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/highlight-ayudala.css">
 </head>
 <body>
   <!-- Header y footer fuera de .reveal -->
@@ -29,9 +30,11 @@ Guía exhaustiva de todos los componentes CSS disponibles en este tema. Cada sec
       </section>
     </div>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="vendor/reveal.js-5.1.0/reveal.js"></script>
+  <script src="vendor/reveal.js-5.1.0/plugin/notes/notes.js"></script>
+  <script src="vendor/reveal.js-5.1.0/plugin/highlight/highlight.js"></script>
   <script src="js/course.js"></script>
-  <script>Reveal.initialize({...});</script>
+  <script>Reveal.initialize({ /* ... */ plugins: [ RevealNotes, RevealHighlight ] });</script>
 </body>
 </html>
 ```

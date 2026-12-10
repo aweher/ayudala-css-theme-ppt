@@ -6,13 +6,13 @@ Kit de tema visual completo para generar presentaciones con la identidad de **Ay
 
 | Dependencia | Versión | Carga |
 |---|---|---|
-| **Reveal.js** | 5.1.0 | CDN (`cdn.jsdelivr.net`) |
+| **Reveal.js** | 5.1.0 + plugins Notes y Highlight | Local (`vendor/reveal.js-5.1.0/`) |
 | **Bricolage Grotesque** | variable 200–800 | Local (`fonts/`, vía `css/fonts.css`) |
 | **Source Sans 3** | variable 200–900 + italic | Local (`fonts/`, vía `css/fonts.css`) |
 | **Fira Code** | variable 300–700 | Local (`fonts/`, vía `css/fonts.css`) |
-| **Conexión a internet** | — | Necesaria solo para cargar Reveal.js desde el CDN |
+| **Conexión a internet** | — | No hace falta: todo se sirve en local |
 
-Las fuentes se sirven en local como `woff2` (subsets latin y latin-ext), así que no dependen de Google Fonts.
+Las fuentes se sirven en local como `woff2` (subsets latin y latin-ext) y Reveal.js está copiado en `vendor/`, así que la presentación funciona sin internet (aulas, eventos, wifi malo).
 
 No hay build step, bundler ni `package.json`. Es HTML/CSS/JS puro.
 
@@ -40,8 +40,13 @@ mi-nueva-presentacion/
 ├── course/
 │   ├── index.html          ← toda la presentación (un solo archivo)
 │   ├── css/
-│   │   ├── ayudala-dark.css  ← tema base (NO modificar)
-│   │   └── components.css    ← componentes del curso (NO modificar)
+│   │   ├── fonts.css             ← @font-face locales
+│   │   ├── ayudala-dark.css      ← tema base (NO modificar)
+│   │   ├── components.css        ← componentes del curso (NO modificar)
+│   │   └── highlight-ayudala.css ← colores del resaltado de código
+│   ├── fonts/                ← woff2 locales
+│   ├── vendor/
+│   │   └── reveal.js-5.1.0/  ← Reveal.js + plugins Notes y Highlight
 │   └── js/
 │       └── course.js         ← breadcrumb (lee data-module-title)
 ├── Caddyfile               ← configuración Caddy para producción
@@ -61,6 +66,8 @@ mkdir -p course
 cp template.html course/index.html
 cp -r css/ course/css/
 cp -r js/ course/js/
+cp -r fonts/ course/fonts/
+cp -r vendor/ course/vendor/
 ```
 
 ### 2. Nombrar los módulos
@@ -106,7 +113,8 @@ Reveal.initialize({
   minScale: 0.2,
   maxScale: 1.6,
   center: true,
-  pdfSeparateFragments: false
+  pdfSeparateFragments: false,
+  plugins: [ RevealNotes, RevealHighlight ]
 });
 ```
 
@@ -115,6 +123,7 @@ Puntos clave:
 - **`center: true`**: el contenido de cada slide se centra en vertical. El texto sigue alineado a la izquierda (`text-align: left`).
 - **`margin: 0.08`**: deja un 8% de aire alrededor del lienzo.
 - **Transición**: `fade` rápida. No usar `slide`, `convex` ni `zoom`.
+- **Plugins**: `RevealNotes` abre la vista del orador con la tecla **S**; `RevealHighlight` resalta los `<pre><code>` con los colores de `css/highlight-ayudala.css`.
 
 ## Paleta de colores
 
@@ -210,7 +219,7 @@ Ver **`COMPONENT-REFERENCE.md`** para la referencia completa de todos los compon
 8. **Texto alineado a la izquierda**, no centrado en horizontal (excepto `.thanks-slide` y `.commandments`). En vertical el contenido se centra por `center: true`.
 9. **Gradientes en portadas**: usar `radial-gradient` con `rgba(251,140,35,0.12–0.15)` para naranja y `rgba(17,76,92,0.30)` para teal.
 10. **Sin imágenes**: el diseño es tipográfico + CSS puro. Usar emojis, SVG inline o CSS para elementos visuales.
-11. **Speaker notes**: usar `<aside class="notes">` dentro de cada `<section>` de slide.
+11. **Speaker notes**: usar `<aside class="notes">` dentro de cada `<section>` de slide. Se ven con la tecla **S** (vista del orador).
 12. **Tags/pills para metadata**: usar `.tag-pill` con variantes `.orange`, `.teal`, `.pink`.
-13. **Bloques de código en slides**: usar `<pre><code>` dentro del markup Reveal.js estándar.
+13. **Bloques de código en slides**: usar `<pre><code class="language-xxx" data-trim>`. Para resaltar líneas por pasos: `data-line-numbers="1|3-4"`.
 14. **Accesibilidad**: marcar con `aria-hidden="true"` los elementos puramente decorativos (puntos, flechas, íconos sin texto) y no bloquear el zoom en el `<meta name="viewport">`.

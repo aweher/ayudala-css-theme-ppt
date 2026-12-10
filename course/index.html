@@ -8,12 +8,13 @@
   <!-- Fuentes Ayuda.LA (local) -->
   <link rel="stylesheet" href="css/fonts.css">
 
-  <!-- Reveal.js 5.1.0 desde CDN -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <!-- Reveal.js 5.1.0 (local, en vendor/) -->
+  <link rel="stylesheet" href="vendor/reveal.js-5.1.0/reveal.css">
 
   <!-- Tema Ayuda.LA dark + componentes -->
   <link rel="stylesheet" href="css/ayudala-dark.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/highlight-ayudala.css">
 </head>
 <body>
 
@@ -165,6 +166,20 @@
       </div>
     </section>
 
+    <!-- Slide con bloque de código (resaltado por RevealHighlight) -->
+    <section>
+      <h3>Bloque de código</h3>
+      <pre><code class="language-python" data-trim data-line-numbers="1|3-4">
+import ipaddress
+
+red = ipaddress.ip_network("2001:db8::/32")
+print(red.num_addresses)
+      </code></pre>
+      <aside class="notes">
+        Notas del orador: se ven con la tecla S. Acá va lo que querés decir y no mostrar.
+      </aside>
+    </section>
+
     <!-- Slide con comparativa antes/después -->
     <section>
       <h3>Antes vs. Después</h3>
@@ -238,8 +253,10 @@
   </div><!-- /.slides -->
 </div><!-- /.reveal -->
 
-<!-- Reveal.js desde CDN -->
-<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<!-- Reveal.js + plugins (local, en vendor/) -->
+<script src="vendor/reveal.js-5.1.0/reveal.js"></script>
+<script src="vendor/reveal.js-5.1.0/plugin/notes/notes.js"></script>
+<script src="vendor/reveal.js-5.1.0/plugin/highlight/highlight.js"></script>
 <script src="js/course.js"></script>
 <script>
   Reveal.initialize({
@@ -257,7 +274,8 @@
     minScale: 0.2,
     maxScale: 1.6,
     center: true,
-    pdfSeparateFragments: false
+    pdfSeparateFragments: false,
+    plugins: [ RevealNotes, RevealHighlight ]
   });
 </script>
 
