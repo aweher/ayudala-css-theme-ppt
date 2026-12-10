@@ -7,10 +7,12 @@ Kit de tema visual completo para generar presentaciones con la identidad de **Ay
 | Dependencia | Versión | Carga |
 |---|---|---|
 | **Reveal.js** | 5.1.0 | CDN (`cdn.jsdelivr.net`) |
-| **Bricolage Grotesque** | 400–800 | Google Fonts |
-| **Source Sans 3** | 300–700 + italic | Google Fonts |
-| **Fira Code** | 400–600 | Google Fonts |
-| **Conexión a internet** | — | Obligatoria (CDN + fonts) |
+| **Bricolage Grotesque** | variable 200–800 | Local (`fonts/`, vía `css/fonts.css`) |
+| **Source Sans 3** | variable 200–900 + italic | Local (`fonts/`, vía `css/fonts.css`) |
+| **Fira Code** | variable 300–700 | Local (`fonts/`, vía `css/fonts.css`) |
+| **Conexión a internet** | — | Necesaria solo para cargar Reveal.js desde el CDN |
+
+Las fuentes se sirven en local como `woff2` (subsets latin y latin-ext), así que no dependen de Google Fonts.
 
 No hay build step, bundler ni `package.json`. Es HTML/CSS/JS puro.
 
@@ -101,17 +103,18 @@ Reveal.initialize({
   backgroundTransition: 'fade',
   width: 1280,
   height: 800,
-  margin: 0.06,
+  margin: 0.08,
   minScale: 0.2,
   maxScale: 1.6,
-  center: false,
+  center: true,
   pdfSeparateFragments: false
 });
 ```
 
 Puntos clave:
 - **Dimensiones**: 1280 × 800 px (ratio 16:10). Todo el CSS está calibrado para este tamaño.
-- **`center: false`**: el texto se alinea arriba-izquierda, no centrado.
+- **`center: true`**: el contenido de cada slide se centra en vertical. El texto sigue alineado a la izquierda (`text-align: left`).
+- **`margin: 0.08`**: deja un 8% de aire alrededor del lienzo.
 - **Transición**: `fade` rápida. No usar `slide`, `convex` ni `zoom`.
 
 ## Paleta de colores
@@ -177,7 +180,7 @@ Puntos clave:
 Reglas tipográficas:
 - `h1`–`h3`: `--ayl-font-display`, peso 700, `letter-spacing: -0.02em`
 - `h4`: `--ayl-font-display`, color `--ayl-orange`
-- Párrafos: `32px` base, `line-height: 1.5`
+- Tamaño base: `28px` (`--r-main-font-size`); párrafos con `line-height: 1.5`
 - Listas: marker color `--ayl-orange`
 - Inline `code`: fondo `--ayl-bg-elevated`, color `--ayl-orange`
 
@@ -205,7 +208,7 @@ Ver **`COMPONENT-REFERENCE.md`** para la referencia completa de todos los compon
 5. **Primer slide de cada módulo**: usar la clase `.module-divider` para la portada del módulo.
 6. **Primer slide global**: usar `.cover-slide` para la portada del curso.
 7. **Último slide global**: usar `.thanks-slide` para el cierre.
-8. **Texto alineado a la izquierda**, no centrado (excepto `.thanks-slide` y `.commandments`).
+8. **Texto alineado a la izquierda**, no centrado en horizontal (excepto `.thanks-slide` y `.commandments`). En vertical el contenido se centra por `center: true`.
 9. **Gradientes en portadas**: usar `radial-gradient` con `rgba(251,140,35,0.12–0.15)` para naranja y `rgba(17,76,92,0.30)` para teal.
 10. **Sin imágenes**: el diseño es tipográfico + CSS puro. Usar emojis, SVG inline o CSS para elementos visuales.
 11. **Speaker notes**: usar `<aside class="notes">` dentro de cada `<section>` de slide.
