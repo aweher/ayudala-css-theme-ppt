@@ -4,6 +4,11 @@ Cambios del kit de presentaciones Ayuda.LA, del más nuevo al más viejo.
 
 ## 2026-12-10
 
+### Limpieza de referencias
+
+- El README ya no menciona herramientas externas; la sección de reglas pasa a llamarse "Reglas de uso".
+- En `.demo-player`, el turno de respuesta usa la clase `.assistant` (cambio de nombre de clase: los decks que copien esta versión del kit deben usar `.assistant`).
+
 Mejoras surgidas de la auditoría de diseño y usabilidad.
 
 ### Estructura

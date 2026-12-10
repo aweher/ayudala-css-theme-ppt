@@ -1,6 +1,6 @@
 # Ayuda.LA — Tema CSS para presentaciones Reveal.js
 
-Kit de tema visual completo para generar presentaciones con la identidad de **Ayuda.LA**. Diseñado para que un agente de IA pueda producir nuevas presentaciones que conserven exactamente los mismos colores, tipografía, componentes y estilo visual del proyecto original.
+Kit de tema visual completo para generar presentaciones con la identidad de **Ayuda.LA**. Diseñado para producir nuevas presentaciones que conserven exactamente los mismos colores, tipografía, componentes y estilo visual del proyecto original.
 
 ## Requisitos
 
@@ -228,7 +228,7 @@ Reglas tipográficas:
 | `--ayl-shadow` | `0 4px 12px rgba(0,0,0,0.4)` |
 | `--ayl-shadow-lg` | `0 12px 32px rgba(0,0,0,0.5)` |
 
-## Notas para agentes IA
+## Reglas de uso
 
 Ver **`COMPONENT-REFERENCE.md`** para la referencia completa de todos los componentes CSS disponibles con su HTML esperado. Los marcados con "Requiere `css/components-extra.css`" necesitan descomentar esa línea en el `<head>`.
 
