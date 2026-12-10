@@ -67,6 +67,7 @@ Barra fija superior con branding Ayuda.LA. Va **fuera** de `<div class="reveal">
 ```
 
 - Altura: 48px
+- Padding `0 96px 0 24px`: a la derecha deja lugar al número de slide (`c/t`), que Reveal ubica arriba a la derecha
 - Fondo: gradiente semitransparente `rgba(17,24,39,0.95)` → `rgba(17,24,39,0.7)`
 - `pointer-events: none` (no bloquea clics)
 - `.dot`: círculo naranja de 10px con glow
@@ -87,6 +88,7 @@ Barra fija inferior con breadcrumb de módulo. Va **fuera** de `<div class="reve
 - `.module-crumb`: color naranja; `course.js` lo completa con el `data-module-title` del módulo actual
 - `.copy`: color `--ayl-text-dim`
 - `right: 160px` para no solapar los controles de Reveal
+- En la exportación a PDF el breadcrumb queda fijo con el nombre del primer módulo
 
 ---
 
