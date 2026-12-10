@@ -1,6 +1,6 @@
 services:
   caddy:
-    image: caddy:latest
+    image: caddy:2
     ports:
       - "38333:38333"
     volumes:

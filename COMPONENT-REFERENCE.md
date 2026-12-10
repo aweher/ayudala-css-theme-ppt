@@ -2,6 +2,13 @@
 
 Guía exhaustiva de todos los componentes CSS disponibles en este tema. Cada sección incluye la clase CSS, el HTML esperado y notas de uso.
 
+Los componentes genéricos están en `css/components.css`, que se carga siempre. Los especializados (marcados con "Requiere `css/components-extra.css`") están en un archivo opcional que se agrega después:
+
+```html
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/components-extra.css"> <!-- solo si el deck los usa -->
+```
+
 ---
 
 ## Estructura general del documento
@@ -17,6 +24,7 @@ Guía exhaustiva de todos los componentes CSS disponibles en este tema. Cada sec
   <link rel="stylesheet" href="vendor/reveal.js-5.1.0/reveal.css">
   <link rel="stylesheet" href="css/ayudala-dark.css">
   <link rel="stylesheet" href="css/components.css">
+  <!-- <link rel="stylesheet" href="css/components-extra.css"> opcional -->
   <link rel="stylesheet" href="css/highlight-ayudala.css">
 </head>
 <body>
@@ -187,6 +195,8 @@ Grid contenedor para cards.
 - Gap: 16px
 
 ### `.cap-card` — Tarjeta de capacidad
+
+> Requiere `css/components-extra.css`.
 
 Para grids de capacidades (tipo índice).
 
@@ -450,6 +460,8 @@ Cita grande destacada con comilla naranja decorativa.
 
 ### `.alarm-flow`
 
+> Requiere `css/components-extra.css`.
+
 Cascada visual de alarmas con puntos de colores.
 
 ```html
@@ -496,6 +508,8 @@ Tipos de punto:
 
 ### `.context-bar` + `.context-legend`
 
+> Requiere `css/components-extra.css`.
+
 Barra segmentada que representa distribución de tokens/recursos.
 
 ```html
@@ -527,6 +541,8 @@ Segmentos:
 ## 14. Chat multi-agente
 
 ### `.chat-ma`
+
+> Requiere `css/components-extra.css`.
 
 Simulación de chat entre agentes/personas.
 
@@ -564,6 +580,8 @@ Tipos de mensaje:
 
 ### `.tool-loop`
 
+> Requiere `css/components-extra.css`.
+
 Diagrama de ciclo LLM ↔ herramientas.
 
 ```html
@@ -594,6 +612,8 @@ Diagrama de ciclo LLM ↔ herramientas.
 ## 16. Demo Player
 
 ### `.demo-player`
+
+> Requiere `css/components-extra.css`.
 
 Reproductor simulado estilo IDE/Claude para demos paso a paso.
 
@@ -644,6 +664,8 @@ Tipos de turno:
 
 ### `.hypo-list` + `.hypo`
 
+> Requiere `css/components-extra.css`.
+
 Lista rankeada de hipótesis con probabilidad.
 
 ```html
@@ -686,6 +708,8 @@ Probabilidad:
 
 ### `.comms-grid` + `.comm-card`
 
+> Requiere `css/components-extra.css`.
+
 Grid de 3 columnas para canales de comunicación.
 
 ```html
@@ -707,6 +731,8 @@ Grid de 3 columnas para canales de comunicación.
 ## 19. Capas de arquitectura
 
 ### `.layer-stack` + `.layer-row`
+
+> Requiere `css/components-extra.css`.
 
 Pila vertical de capas con número, título, descripción y herramientas.
 
@@ -735,6 +761,8 @@ Colores por capa:
 
 ### `.layer-detail`
 
+> Requiere `css/components-extra.css`.
+
 Grid 2×2 para detalle de una capa específica.
 
 ```html
@@ -755,6 +783,8 @@ Grid 2×2 para detalle de una capa específica.
 
 ### `.adapter-grid` + `.adapter-card`
 
+> Requiere `css/components-extra.css`.
+
 Grid de 4 columnas para tarjetas de integración.
 
 ```html
@@ -773,6 +803,8 @@ Grid de 4 columnas para tarjetas de integración.
 
 ### `.orch-diagram` + `.orch-legend`
 
+> Requiere `css/components-extra.css`.
+
 Contenedor para SVG de orquestación con leyenda.
 
 ```html
@@ -790,6 +822,8 @@ Contenedor para SVG de orquestación con leyenda.
 ## 22. Timeline de arquitectura
 
 ### `.arch-timeline`
+
+> Requiere `css/components-extra.css`.
 
 Timeline con timestamps a la izquierda y eventos a la derecha.
 
@@ -820,6 +854,8 @@ Tipos: `.detect` (azul), `.diag` (naranja), `.comm` (violeta), `.action` (verde)
 
 ### `.guardrails` + `.guardrail-card`
 
+> Requiere `css/components-extra.css`.
+
 Grid 2×2 de reglas/constraints.
 
 ```html
@@ -836,6 +872,8 @@ Grid 2×2 de reglas/constraints.
 ## 24. Tabla de costos
 
 ### `.cost-table`
+
+> Requiere `css/components-extra.css`.
 
 Tabla estilizada para datos financieros/métricas.
 
@@ -868,6 +906,8 @@ Tabla estilizada para datos financieros/métricas.
 
 ### `.agent-waterfall` + `.wf-msg`
 
+> Requiere `css/components-extra.css`.
+
 Flujo vertical de conversación entre agentes.
 
 ```html
@@ -899,6 +939,8 @@ Tipos: `.detect` (azul), `.diag` (naranja), `.comm` (violeta), `.action` (verde)
 
 ### `.pitfall-slide`
 
+> Requiere `css/components-extra.css`.
+
 Slide de pitfall individual con número grande y columnas bueno/malo.
 
 ```html
@@ -929,6 +971,8 @@ Slide de pitfall individual con número grande y columnas bueno/malo.
 
 ### `.pitfall-overview`
 
+> Requiere `css/components-extra.css`.
+
 Grid de 5 columnas para resumen de pitfalls.
 
 ```html
@@ -946,6 +990,8 @@ Grid de 5 columnas para resumen de pitfalls.
 ## 27. Roadmap / Gantt
 
 ### `.roadmap`
+
+> Requiere `css/components-extra.css`.
 
 Grid estilo Gantt con fases y meses.
 
@@ -981,6 +1027,8 @@ Variantes de `.rm-bar.active`:
 ## 28. Personas / Perfiles
 
 ### `.persona-grid` + `.persona-card`
+
+> Requiere `css/components-extra.css`.
 
 Grid de 3 columnas para perfiles de stakeholders.
 
@@ -1065,6 +1113,8 @@ Lista con checks visuales.
 
 ### `.glossary-slide`
 
+> Requiere `css/components-extra.css`.
+
 Layout 2 columnas: concepto + analogía.
 
 ```html
@@ -1090,6 +1140,8 @@ Layout 2 columnas: concepto + analogía.
 ## 33. Cheatsheet
 
 ### `.cheatsheet` + `.cs-card`
+
+> Requiere `css/components-extra.css`.
 
 Grid 4×N de tarjetas compactas de referencia rápida.
 
@@ -1126,6 +1178,8 @@ Categorías de color:
 
 ### `.perm-grid`
 
+> Requiere `css/components-extra.css`.
+
 Grid de 3 columnas para tabla de permisos.
 
 ```html
@@ -1144,6 +1198,8 @@ Grid de 3 columnas para tabla de permisos.
 ## 35. OpenClaw badge
 
 ### `.claw-badge`
+
+> Requiere `css/components-extra.css`.
 
 Pill redondeada con emoji de langosta.
 
@@ -1169,6 +1225,8 @@ Contenedor para SVG con caption.
 ```
 
 ### `.anomaly-chart`
+
+> Requiere `css/components-extra.css`.
 
 Contenedor para gráficos de anomalías con clases SVG predefinidas.
 
@@ -1219,6 +1277,6 @@ El CSS incluye reglas de compactación para evitar que el contenido se salga de 
 
 1. Usar clases `.small` y `.xsmall` para reducir tipografía.
 2. Reducir paddings en cards con CSS inline si es necesario.
-3. Los componentes como `.glossary-slide`, `.agenda-list`, `.alarm-flow`, `.demo-player`, etc. ya tienen reglas de compactación integradas.
+3. `.agenda-list` y `.resources` tienen compactación integrada en `components.css`. Los ajustes de `.glossary-slide`, `.alarm-flow`, `.demo-player`, `.cheatsheet` y otros están en `components-extra.css`, junto a esos componentes.
 4. No agregar más de 6 items en un grid de 3 columnas sin reducir tamaños.
 5. Los `.terminal-body` tienen max-height 420px con scroll automático.
