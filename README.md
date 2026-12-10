@@ -6,10 +6,10 @@ Kit de tema visual completo para generar presentaciones con la identidad de **Ay
 
 | Dependencia | Versión | Carga |
 |---|---|---|
-| **Reveal.js** | 5.1.0 + plugins Notes y Highlight | Local (`vendor/reveal.js-5.1.0/`) |
-| **Bricolage Grotesque** | variable 200–800 | Local (`fonts/`, vía `css/fonts.css`) |
-| **Source Sans 3** | variable 200–900 + italic | Local (`fonts/`, vía `css/fonts.css`) |
-| **Fira Code** | variable 300–700 | Local (`fonts/`, vía `css/fonts.css`) |
+| **Reveal.js** | 5.1.0 + plugins Notes y Highlight | Local (`course/vendor/reveal.js-5.1.0/`) |
+| **Bricolage Grotesque** | variable 200–800 | Local (`course/fonts/`, vía `css/fonts.css`) |
+| **Source Sans 3** | variable 200–900 + italic | Local (`course/fonts/`, vía `css/fonts.css`) |
+| **Fira Code** | variable 300–700 | Local (`course/fonts/`, vía `css/fonts.css`) |
 | **Conexión a internet** | — | No hace falta: todo se sirve en local |
 
 Las fuentes se sirven en local como `woff2` (subsets latin y latin-ext) y Reveal.js está copiado en `vendor/`, así que la presentación funciona sin internet (aulas, eventos, wifi malo).
@@ -31,18 +31,19 @@ python3 -m http.server 8000 --directory course
 open course/index.html
 ```
 
-## Estructura del proyecto resultante
+## Estructura del proyecto
 
-Al crear una nueva presentación, copiar este kit y respetar esta estructura:
+El kit vive entero en `course/`, que es a la vez la plantilla y la estructura de cada presentación nueva. No hay copias en la raíz:
 
 ```
 mi-nueva-presentacion/
 ├── course/
-│   ├── index.html          ← toda la presentación (un solo archivo)
+│   ├── index.html          ← la presentación (en el kit, la plantilla con ejemplos)
 │   ├── css/
 │   │   ├── fonts.css             ← @font-face locales
 │   │   ├── ayudala-dark.css      ← tema base (NO modificar)
-│   │   ├── components.css        ← componentes del curso (NO modificar)
+│   │   ├── components.css        ← componentes genéricos (NO modificar)
+│   │   ├── components-extra.css  ← componentes especializados, opcional
 │   │   └── highlight-ayudala.css ← colores del resaltado de código
 │   ├── fonts/                ← woff2 locales
 │   ├── vendor/
@@ -61,13 +62,8 @@ mi-nueva-presentacion/
 ```bash
 cp -r ayudala-css-theme-ppt/ mi-nuevo-curso/
 cd mi-nuevo-curso/
-# Renombrar template.html
-mkdir -p course
-cp template.html course/index.html
-cp -r css/ course/css/
-cp -r js/ course/js/
-cp -r fonts/ course/fonts/
-cp -r vendor/ course/vendor/
+rm -rf .git
+# course/index.html ya es la plantilla: editarla directamente
 ```
 
 ### 2. Nombrar los módulos
@@ -91,7 +87,9 @@ El objeto `MODULES` de `course.js` sigue funcionando como alternativa para decks
 
 ### 4. Agregar slides
 
-Cada módulo va en un `<section data-module="N" data-module-title="...">` horizontal. Dentro, cada slide es un `<section>` vertical anidado. Ver `template.html` para ejemplos de todos los componentes disponibles.
+Cada módulo va en un `<section data-module="N" data-module-title="...">` horizontal. Dentro, cada slide es un `<section>` vertical anidado. Ver `course/index.html` del kit para ejemplos de los componentes más usados, y `COMPONENT-REFERENCE.md` para todos.
+
+Si usás componentes especializados (chat multi-agente, demo player, glosario, roadmap, arquitectura en capas, etc.), descomentá en el `<head>` la línea de `css/components-extra.css`.
 
 ## Configuración de Reveal.js
 
@@ -209,7 +207,7 @@ Ver **`COMPONENT-REFERENCE.md`** para la referencia completa de todos los compon
 
 ### Reglas de oro
 
-1. **Nunca modificar `ayudala-dark.css` ni `components.css`**. Estos archivos definen la identidad visual. Solo agregar CSS adicional si es estrictamente necesario.
+1. **Nunca modificar `ayudala-dark.css`, `components.css` ni `components-extra.css`**. Estos archivos definen la identidad visual. Solo agregar CSS adicional si es estrictamente necesario.
 2. **Siempre usar variables CSS** (`var(--ayl-*)`) en lugar de valores hex hardcodeados.
 3. **Dimensiones de slide: 1280 × 800**. No exceder el contenido visible. Si un slide tiene mucho contenido, reducir `font-size` con clases `.small` (0.8em) o `.xsmall` (0.7em).
 4. **Estructura de módulos**: cada módulo va en un `<section data-module="N" data-module-title="Nombre">` con sub-slides `<section>` anidados.
