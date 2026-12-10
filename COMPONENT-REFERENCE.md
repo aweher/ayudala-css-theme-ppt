@@ -11,7 +11,7 @@ Guía exhaustiva de todos los componentes CSS disponibles en este tema. Cada sec
 <html lang="es" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TÍTULO · Ayuda.LA</title>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="vendor/reveal.js-5.1.0/reveal.css">
@@ -25,7 +25,7 @@ Guía exhaustiva de todos los componentes CSS disponibles en este tema. Cada sec
   <div class="course-footer">...</div>
   <div class="reveal">
     <div class="slides">
-      <section data-module="0">
+      <section data-module="0" data-module-title="Apertura">
         <section><!-- slides aquí --></section>
       </section>
     </div>
@@ -50,7 +50,7 @@ Barra fija superior con branding Ayuda.LA. Va **fuera** de `<div class="reveal">
 ```html
 <div class="course-header">
   <div class="brand">
-    <span class="dot"></span>
+    <span class="dot" aria-hidden="true"></span>
     <span>Ayuda<span style="color: var(--ayl-orange);">.LA</span></span>
     <span class="tagline">· Consultoría en redes e IA para ISPs</span>
   </div>
@@ -76,7 +76,7 @@ Barra fija inferior con breadcrumb de módulo. Va **fuera** de `<div class="reve
 ```
 
 - Altura: 32px
-- `.module-crumb`: color naranja, actualizado por `course.js`
+- `.module-crumb`: color naranja; `course.js` lo completa con el `data-module-title` del módulo actual
 - `.copy`: color `--ayl-text-dim`
 - `right: 160px` para no solapar los controles de Reveal
 
@@ -244,9 +244,9 @@ Emulador de terminal con barra de título tipo macOS.
 ```html
 <div class="terminal">
   <div class="terminal-header">
-    <span class="dot-red"></span>
-    <span class="dot-yellow"></span>
-    <span class="dot-green"></span>
+    <span class="dot-red" aria-hidden="true"></span>
+    <span class="dot-yellow" aria-hidden="true"></span>
+    <span class="dot-green" aria-hidden="true"></span>
     <span class="title">bash — user@host:~</span>
   </div>
   <div class="terminal-body">
@@ -365,7 +365,7 @@ Comparativa antes/después con flecha central.
       <li>Problema 2</li>
     </ul>
   </div>
-  <div class="ba-arrow">→</div>
+  <div class="ba-arrow" aria-hidden="true">→</div>
   <div class="ba-col after">
     <div class="ba-label">Después</div>
     <ul>

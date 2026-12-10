@@ -48,7 +48,7 @@ mi-nueva-presentacion/
 │   ├── vendor/
 │   │   └── reveal.js-5.1.0/  ← Reveal.js + plugins Notes y Highlight
 │   └── js/
-│       └── course.js         ← breadcrumb + lógica (adaptar MODULES)
+│       └── course.js         ← breadcrumb (lee data-module-title)
 ├── Caddyfile               ← configuración Caddy para producción
 ├── docker-compose.yml      ← docker compose up
 └── README.md               ← documentación del curso específico
@@ -70,18 +70,17 @@ cp -r fonts/ course/fonts/
 cp -r vendor/ course/vendor/
 ```
 
-### 2. Editar `course/js/course.js`
+### 2. Nombrar los módulos
 
-Ajustar el mapa `MODULES` con los títulos de los módulos de tu presentación:
+El breadcrumb del footer toma el nombre de cada módulo del atributo `data-module-title` de su `<section>` horizontal. No hace falta editar `course.js`:
 
-```javascript
-const MODULES = {
-  0: 'Apertura',
-  1: 'Módulo 1 · Título del primer módulo',
-  2: 'Módulo 2 · Título del segundo módulo',
-  3: 'Módulo 3 · Título del tercer módulo',
-};
+```html
+<section data-module="1" data-module-title="Módulo 1 · Título del primer módulo">
+  ...
+</section>
 ```
+
+El objeto `MODULES` de `course.js` sigue funcionando como alternativa para decks viejos.
 
 ### 3. Editar `course/index.html`
 
@@ -92,7 +91,7 @@ const MODULES = {
 
 ### 4. Agregar slides
 
-Cada módulo va en un `<section data-module="N">` horizontal. Dentro, cada slide es un `<section>` vertical anidado. Ver `template.html` para ejemplos de todos los componentes disponibles.
+Cada módulo va en un `<section data-module="N" data-module-title="...">` horizontal. Dentro, cada slide es un `<section>` vertical anidado. Ver `template.html` para ejemplos de todos los componentes disponibles.
 
 ## Configuración de Reveal.js
 
@@ -140,7 +139,7 @@ Puntos clave:
 |---|---|---|
 | `--ayl-text-primary` | `#F3F4F6` | Texto principal (gray-100) |
 | `--ayl-text-muted` | `#9CA3AF` | Texto secundario (gray-400) |
-| `--ayl-text-dim` | `#6B7280` | Meta, captions (gray-500) |
+| `--ayl-text-dim` | `#8B93A1` | Meta, captions (5,7:1 sobre el fondo, cumple WCAG AA) |
 
 ### Acentos marca
 | Token | Hex | Uso |
@@ -213,7 +212,7 @@ Ver **`COMPONENT-REFERENCE.md`** para la referencia completa de todos los compon
 1. **Nunca modificar `ayudala-dark.css` ni `components.css`**. Estos archivos definen la identidad visual. Solo agregar CSS adicional si es estrictamente necesario.
 2. **Siempre usar variables CSS** (`var(--ayl-*)`) en lugar de valores hex hardcodeados.
 3. **Dimensiones de slide: 1280 × 800**. No exceder el contenido visible. Si un slide tiene mucho contenido, reducir `font-size` con clases `.small` (0.8em) o `.xsmall` (0.7em).
-4. **Estructura de módulos**: cada módulo va en un `<section data-module="N">` con sub-slides `<section>` anidados.
+4. **Estructura de módulos**: cada módulo va en un `<section data-module="N" data-module-title="Nombre">` con sub-slides `<section>` anidados.
 5. **Primer slide de cada módulo**: usar la clase `.module-divider` para la portada del módulo.
 6. **Primer slide global**: usar `.cover-slide` para la portada del curso.
 7. **Último slide global**: usar `.thanks-slide` para el cierre.
@@ -223,3 +222,4 @@ Ver **`COMPONENT-REFERENCE.md`** para la referencia completa de todos los compon
 11. **Speaker notes**: usar `<aside class="notes">` dentro de cada `<section>` de slide. Se ven con la tecla **S** (vista del orador).
 12. **Tags/pills para metadata**: usar `.tag-pill` con variantes `.orange`, `.teal`, `.pink`.
 13. **Bloques de código en slides**: usar `<pre><code class="language-xxx" data-trim>`. Para resaltar líneas por pasos: `data-line-numbers="1|3-4"`.
+14. **Accesibilidad**: marcar con `aria-hidden="true"` los elementos puramente decorativos (puntos, flechas, íconos sin texto) y no bloquear el zoom en el `<meta name="viewport">`.

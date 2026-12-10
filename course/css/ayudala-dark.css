@@ -12,7 +12,7 @@
   /* Paleta de texto */
   --ayl-text-primary: #F3F4F6;  /* gray-100  — texto principal */
   --ayl-text-muted:   #9CA3AF;  /* gray-400  — texto secundario */
-  --ayl-text-dim:     #6B7280;  /* gray-500  — meta, captions */
+  --ayl-text-dim:     #8B93A1;  /* meta, captions — 5,7:1 sobre bg-primary (WCAG AA) */
 
   /* Acentos */
   --ayl-orange:        #FB8C23;  /* CTA principal, logo-accent */
@@ -191,6 +191,15 @@
   font-size: 0.95em;
   width: 100%;
   display: block;
+}
+
+/* Respetar a quien pide menos movimiento en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  .reveal *,
+  .reveal .slides section {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 /* Controls + progress con color naranja */
